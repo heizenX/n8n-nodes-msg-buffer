@@ -1,0 +1,70 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "63640a80-8a9a-43eb-a8d0-3f620d87e489",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "e338687b-6822-47bb-b5c4-a3dd23ec5702",
+      "name": "Webhook",
+      "webhookId": "63640a80-8a9a-43eb-a8d0-3f620d87e489"
+    },
+    {
+      "parameters": {
+        "sessionkey": "={{ $json.body.data.key }}",
+        "content": "={{ $json.body.data.message }}",
+        "amount": 5,
+        "options": {}
+      },
+      "type": "CUSTOM.msgBuffer",
+      "typeVersion": 1,
+      "position": [
+        176,
+        0
+      ],
+      "id": "78d3ceff-1439-4e32-8b7e-d08ebbc58ca8",
+      "name": "Msg Buffer",
+      "credentials": {
+        "redis": {
+          "id": "M4SS8hway0hLr0qE",
+          "name": "Redis account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Msg Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "6518ccd7-2448-4d3f-87e5-a8dacbaaef85",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a40cb5d1cfcfa3223ed052c668dcf2c8b8630a05e769bee75a4c2af570666ec"
+  },
+  "id": "CMhcK1guUrBiIpuz",
+  "tags": []
+}
